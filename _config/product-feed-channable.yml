@@ -1,0 +1,12 @@
+---
+Name: silvershop-product-feed-channable
+After: '#silvershop'
+---
+# Register the Channable channel into the product-feed core's registry and enable it (installing this connector
+# means you want the complete feed). The core stays connector-agnostic — this is the whole integration. The feed is
+# generated to public/feeds/channable.xml and served by the core at /feed/channable.
+SilverShop\ProductFeed\Registry\ChannelFeedRegistry:
+  channels:
+    channable: 'SilverShop\ProductFeed\Channable\ChannableChannelFeed'
+  enabled_channels:
+    - channable
