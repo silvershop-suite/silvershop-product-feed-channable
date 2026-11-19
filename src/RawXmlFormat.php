@@ -15,7 +15,7 @@ use SilverStripe\SiteConfig\SiteConfig;
  * is the syntax half of the {@link ChannableChannelFeed}, but carries nothing Channable-specific: any pull-based feed
  * tool that wants "every field, flat" can reuse it under its own channel key.
  *
- * This is deliberately NOT {@code silvershop/product-feed-google}'s {@code RssGFormat}: Channable's import only
+ * This is deliberately NOT {@code silvershop-suite/product-feed-google}'s {@code RssGFormat}: Channable's import only
  * supports flat XML/JSON and ignores values held in XML attributes, so this format never nests elements and never
  * emits attribute-borne data. Where {@code RssGFormat::renderTags()} recurses into associative arrays to build
  * nested groups (e.g. {@code g:shipping}), this handles ONLY scalars and lists of scalars; a non-list (associative)

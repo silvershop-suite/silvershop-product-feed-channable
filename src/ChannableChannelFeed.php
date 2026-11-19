@@ -24,7 +24,7 @@ use SilverStripe\Core\Injector\Injector;
  * maximal source to map from.
  *
  * {@code id} is {@link CatalogProductData::feedId()} verbatim, so the feed's id, whatever Channable forwards to each
- * marketplace, and {@code silvershop/conversion-tracking}'s {@code content_ids} all agree by construction.
+ * marketplace, and {@code silvershop-suite/conversion-tracking}'s {@code content_ids} all agree by construction.
  */
 class ChannableChannelFeed extends AbstractChannelFeed
 {
