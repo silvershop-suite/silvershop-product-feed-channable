@@ -135,4 +135,19 @@ class RawXmlFormatTest extends SapphireTest
             }
         }
     }
+
+    public function testOneOddCharacterDoesNotBreakTheFile(): void
+    {
+        $item = $this->format->renderItem([
+            'id' => 'MUG-1',
+            'title' => "Mug\x0Bblue\x00",
+            'description' => "Caf\xE9 mug, \u{00E9}t\u{00E9} \u{1F600}",
+        ]);
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<products>' . $item . '</products>';
+
+        $dom = new DOMDocument();
+        $this->assertTrue(@$dom->loadXML($xml), 'The channel can read the whole file.');
+        $this->assertSame('Mugblue', $dom->getElementsByTagName('title')->item(0)?->textContent);
+        $this->assertSame("Caf? mug, \u{00E9}t\u{00E9} \u{1F600}", $dom->getElementsByTagName('description')->item(0)?->textContent);
+    }
 }
